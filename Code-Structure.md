@@ -1,4 +1,4 @@
-Here's the bird's eye view of what code lives where.  There are a view other bits and pieces but these are the main ones.
+Here's the bird's eye view of what code lives where.  There are a few other bits and pieces but these are the main ones.
 * **composer** contains 3rd party PHP components which are installable via composer.  We don't have a build process for the server, so we manually add them using the composer CLI and then check the result into our codebase.
 * **http** is accessible via the web server.
   * **api** contains all the endpoints for the RESTful API.  nginx configuration may affect how these are invoked (e.g. /message/1 becomes /message?id=1).
