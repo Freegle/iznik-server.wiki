@@ -1,3 +1,5 @@
+We've done some work on the client code to make it easy to download and get running in a standard way.  We haven't done that on the server, so it's more hard work.  We'd welcome anyone who wants to help with that.
+
 = Downloading the VM =
 
 The VM is in OVF format, and can be downloaded from [https://www.ilovefreegle.org/FreegleTest.zip here]. You'll need about 2.24GB of free disk space for the VM.
