@@ -1,6 +1,6 @@
 = Prerequisites =
 
-First install [Docker](https://www.docker.com/) if you don't already have it.
+First install [https://www.docker.com/ Docker] if you don't already have it.
 
 = Running the container =
 
