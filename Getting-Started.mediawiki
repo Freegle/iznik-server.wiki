@@ -1,51 +1,43 @@
-We've done some work on the client code to make it easy to download and get running in a standard way.  We haven't done that on the server, so it's more hard work.  We'd welcome anyone who wants to help with that.
+= Prerequisites =
 
-= Downloading the VM =
+First install [Docker](https://www.docker.com/) if you don't already have it.
 
-The VM is in OVF format, and can be downloaded from [https://www.ilovefreegle.org/FreegleTest.zip here]. You'll need about 2.24GB of free disk space for the VM.
+= Running the container =
 
-It is created from and runs under VM Player, which you can get from [https://www.vmware.com/products/workstation.html here].  Apologies if this isn't your virtualisation method of choice, or you'd prefer something like Docker.  Be the change :-)
+We will build these on Travis and share them in a repository.  We don't yet.  To build the Docker container yourself:
+* `cd` to the `install/` folder
+* `docker build -t "iznik:dev"` to build the container
+* `docker run -dit -p 1022:22 -e STANDALONE=1 iznik:dev` to start the container
+* `docker ps` to check the container is running and get its name
+* `docker stop <container name>` to, well, stop it.
 
-= Configuring the VM =
-
-# Open the VMware Player
-# Select the OVF you extracted from the download earlier
-# Import the VM (Virtual Machine)
-# Select the VM you imported (Default "FreegleTest") and click "Play virtual machine".
-## If you encounter the error ''"Not enough physical memory is available to power on this virtual machine with its configured settings."'' then you probably only need to close the VM player and start it again.
-# Log in to the VM using username '''root''' and password '''freegle'''
-# '''ifconfig''' to find the IP address of your VM (shown to the right of "inet addr")
-
-On your computer (not in the VM):
-# Check that you can reach the VM from your host computer - if not, you might need to change the VM's network settings not to bridge some network interfaces.
-## '''ping <VM IP address>''' should show "Reply from <VM IP address>" 4 times.
-# Edit your '''hosts''' file on the machine running the VM to point <u>test.ilovefreegle.org</u> at the VM.
-## Likely file location: \Windows\System32\drivers\etc\hosts (on the system drive)
-
-In the VM at the command prompt:
-# cd /var/www
-# sudo rm -r -f iznik
-# git clone https://github.com/Freegle/iznik.git
-# cd /var/www/iznik/install
-# mysql
-## CREATE DATABASE iznik;
-## GRANT ALL ON *.* TO 'root'@'app2' IDENTIFIED BY 'freegle';
-## FLUSH PRIVILEGES;
-## use iznik;
-## source schema.sql
-## QUIT
-# hhvm grids.php (this may be slow - took 40 minutes on an Inspiron 1720 with SSD)
-# hhvm testenv.php
-
-You should then be able to access:
+This bit doesn't work.  You should then be able to access:
 * The user site, at http://test.ilovefreegle.org  
 * PhpMyAdmin, at http://test.ilovefreegle.org:81/phpmyadmin/index.php
+
+= Accessing the container =
+
+To access the container:
+* `ssh` to port `1022` using `root`/`password`, or
+* `docker exec -it <container name> bash` (to get access directly)
 
 = Test Config =
 
 * There is a single test group, centred on Edinburgh.  
 * There's a single valid postcode, EH3 6SS, which is in that area.
 * There's a test user with an email of test@test.com and a password of freegle.
+
+= Using with the client =
+
+(Next bit not working yet)
+
+If you are doing client-side development too, then you can point your client at this by running:
+
+`npm run dev:fddock`
+
+or
+
+`npm run dev:mtdock`
 
 = Notes / Restrictions =
 
@@ -56,5 +48,4 @@ A few things to note:
 * This is a stripped down version of what's present on the live servers.  Key differences:
 ** Single server set up.
 ** No email MTA installed - we don't want to send out mail by mistake.
-** No monit to keep components up - if in doubt, reboot.
-* The VM is set up **not** to perform automatic package updates.  One reason for this is that we use a custom build of nginx which we don't want overwritten by updates.
+** No monit or supervisor to keep components up - if in doubt, restart the container.
