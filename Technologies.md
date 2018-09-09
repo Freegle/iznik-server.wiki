@@ -13,7 +13,7 @@ DB access generally happens from the classes rather than the API module.  We hav
 
 # 3rd-party Server components
 
-Our systems run on Ubuntu (currently 16.04 LTS).  
+Our systems run on Ubuntu (currently 18.04 LTS).  
 
 These are the key components we use:
 * [nginx](www.nginx.com) as our web server, because it scales properly.
