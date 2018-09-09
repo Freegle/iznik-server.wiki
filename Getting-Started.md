@@ -7,7 +7,7 @@ First install [Docker](https://www.docker.com/) if you don't already have it.
 We will build these on Travis and share them in a repository.  We don't yet.  To build the Docker container yourself:
 * `cd` to the `install/` folder
 * `docker build -t iznik:dev` to build the container
-* `docker run -dit -p 1022:22 -e STANDALONE=1 iznik:dev` to start the container
+* `docker run -dit -p 1022:22 iznik:dev` to start the container
 * `docker ps` to check the container is running and get its name
 * `docker stop <container name>` to, well, stop it.
 
