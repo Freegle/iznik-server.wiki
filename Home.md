@@ -10,7 +10,7 @@ We will build these on Travis and share them in a repository.  We don't yet.  To
 * `docker stop <container name>` to, well, stop it.
 
 To access the container:
-* `ssh` to port `1022`, or
+* `ssh` to port `1022` using `root`/`password`, or
 * `docker exec -it <container name> bash` (to get access directly)
 
 (Next bit not working yet)
