@@ -2,7 +2,7 @@ We welcome geeky people with open arms, as we (Freegle) are very short of them.
 
 We have a Docker container which you can use for server-side development.  First install [Docker](https://www.docker.com/) if you don't already have it.
 
-To build the Docker container yourself:
+We will build these on Travis and share them in a repository.  We don't yet.  To build the Docker container yourself:
 * `cd` to the `install/` folder
 * `docker build -t "iznik:dev"`
 * `docker run -dit -e STANDALONE=1 iznik:dev`
