@@ -11,7 +11,7 @@ We will build these on Travis and share them in a repository.  We don't yet.  To
 * `docker ps` to check the container is running and get its name
 * `docker stop <container name>` to, well, stop it.
 
-Starting the container clones the code from git, so it should be up to date.
+**The container may have an old copy of the code, so you might want to update it from git.**
 
 This bit doesn't work.  You should then be able to access:
 * The user site, at http://test.ilovefreegle.org  
