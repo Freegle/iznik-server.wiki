@@ -4,7 +4,7 @@ First install [Docker](https://www.docker.com/) if you don't already have it.
 
 # Running the container
 
-We will build these on Travis and share them in a repository.  We don't yet.  To build the Docker container yourself:
+To build the Docker container:
 * `cd` to the `install/` folder
 * `docker build -t iznik:dev` to build the container
 * `docker run -dit -p 1022:22 iznik:dev` to start the container
@@ -13,9 +13,7 @@ We will build these on Travis and share them in a repository.  We don't yet.  To
 
 Building the container checks out the code from github, so it will be up to date.
 
-This bit doesn't work.  You should then be able to access:
-* The user site, at http://test.ilovefreegle.org  
-* PhpMyAdmin, at http://test.ilovefreegle.org:81/phpmyadmin/index.php
+We could build these on Travis and share them in a repository.  We don't yet.  
 
 # Accessing the container
 
