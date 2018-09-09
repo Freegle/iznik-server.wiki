@@ -1,6 +1,6 @@
 This page describes the technologies which we use.  It will help you understand which parts of the project you may be able to contribute to.  
 
-The server code is written in PHP, accessed via a RESTful API.  This is partly because it is very widely used, partly because it is excellent for performance and scalability, and partly because there is a large amount of open source components which we can reuse.  If it's good enough for Facebook, it's good enough for us.
+The server code is written in PHP, accessed via a RESTful API.  This is partly because it is very widely used, partly because it is excellent for performance and scalability, and partly because there is a large body of open source components which we can reuse.  If it's good enough for Facebook, it's good enough for us.
 
 We don't use a PHP framework; insert religious war here.
 
