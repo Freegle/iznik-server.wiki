@@ -1,8 +1,8 @@
-= Prerequisites =
+# Prerequisites
 
-First install [https://www.docker.com/ Docker] if you don't already have it.
+First install [Docker](https://www.docker.com/) if you don't already have it.
 
-= Running the container =
+# Running the container
 
 We will build these on Travis and share them in a repository.  We don't yet.  To build the Docker container yourself:
 * `cd` to the `install/` folder
@@ -15,19 +15,19 @@ This bit doesn't work.  You should then be able to access:
 * The user site, at http://test.ilovefreegle.org  
 * PhpMyAdmin, at http://test.ilovefreegle.org:81/phpmyadmin/index.php
 
-= Accessing the container =
+# Accessing the container
 
 To access the container:
 * `ssh` to port `1022` using `root`/`password`, or
 * `docker exec -it <container name> bash` (to get access directly)
 
-= Test Config =
+# Test Config
 
 * There is a single test group, centred on Edinburgh.  
 * There's a single valid postcode, EH3 6SS, which is in that area.
-* There's a test user with an email of test@test.com and a password of freegle.
+* There's a test user with an email of `test@test.com` and a password of `freegle`.
 
-= Using with the client =
+# Using with the client
 
 (Next bit not working yet)
 
@@ -39,7 +39,7 @@ or
 
 `npm run dev:mtdock`
 
-= Notes / Restrictions =
+# Notes / Restrictions
 
 A few things to note:
 * This server is HTTP only, no SSL.  Some of the code (e.g. user profiles) assumes HTTPS and so those won't load.  TODO.
