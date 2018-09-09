@@ -1,5 +1,22 @@
 We welcome geeky people with open arms, as we (Freegle) are very short of them.
 
-To try to make it easy for you to get going, we provide a virtual machine that you can download and use for development. This gives you a standalone server, so that you can crack on and start improving the code without worrying about tedious OS setup.  But this could be slicker; ideally you could build and test on a local machine without this, as you can for the client code. Help us make it so.
+We have a Docker container which you can use for server-side development.  First install [Docker](https://www.docker.com/) if you don't already have it.
 
-The client is a separate project, iznik-client.
+To build the Docker container yourself:
+* `cd` to the `install/` folder
+* `docker build -t "iznik:dev"`
+* `docker run -dit -e STANDALONE=1 iznik:dev`
+
+To get access directly into the container:
+* `docker ps` to get the name of the container
+* `docker exec -it <container name> bash`
+
+(Next bit not working yet)
+
+The client is a separate project, iznik-client.  If you are doing client-side development too, then you can point your client at this by running:
+
+`npm run dev:fddock`
+
+or
+
+`npm run dev:mtdock`
