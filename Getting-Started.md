@@ -49,3 +49,5 @@ A few things to note:
 ** Single server set up.
 ** No email MTA installed - we don't want to send out mail by mistake.
 ** No monit or supervisor to keep components up - if in doubt, restart the container.
+** Long-poll notifications don't work, e.g. for new chat messages.  So if using the client you will need to refresh the
+page to pick up changes.
