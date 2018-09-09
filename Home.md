@@ -5,12 +5,13 @@ We have a Docker container which you can use for server-side development.  First
 We will build these on Travis and share them in a repository.  We don't yet.  To build the Docker container yourself:
 * `cd` to the `install/` folder
 * `docker build -t "iznik:dev"` to build the container
-* `docker run -dit -p 22:1022 -e STANDALONE=1 iznik:dev` to start the container
+* `docker run -dit -p 1022:22 -e STANDALONE=1 iznik:dev` to start the container
 * `docker ps` to check the container is running and get its name
 * `docker stop <container name>` to, well, stop it.
 
-SSH access into the container isn't working yet.  To get access directly into the container:
-* `docker exec -it <container name> bash`
+To access the container:
+* `ssh` to port `1022`, or
+* `docker exec -it <container name> bash` (to get access directly)
 
 (Next bit not working yet)
 
