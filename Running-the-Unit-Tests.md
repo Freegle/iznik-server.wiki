@@ -2,6 +2,7 @@ There are a rich set of tests for the server (the PHP code), which run using php
 
 You can run the UT on Docker.  You'll need to SSH in to the container and do this:
 
+`cd /var/www/iznik/scripts/cron`
 `nohup php background.php &`
 
 Then you can run from the command line: 
