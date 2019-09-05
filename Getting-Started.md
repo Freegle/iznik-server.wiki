@@ -6,7 +6,7 @@ First install [Docker](https://www.docker.com/) if you don't already have it.
 
 To build the Docker container:
 * `cd` to the `install/` folder
-* `docker build --no-cache iznik:dev ./` to build the container.  (You can remove --no-cache if you know what you're doing.)
+* `docker build -t iznik:dev ./` to build the container. 
 * `docker run -dit -p 1022:22 iznik:dev` to start the container
 * `docker ps` to check the container is running and get its name
 * `docker stop <container name>` to, well, stop it.
