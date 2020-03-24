@@ -42,6 +42,7 @@ or
 # Notes / Restrictions
 
 A few things to note:
+* Much of the UT uses the GeoIP database.  This now needs a user/key to access.  Get a copy and put GeoLite2-Country.mmdb in /var/lib/GeoIP.
 * This server is HTTP only, no SSL.  Some of the code (e.g. user profiles) assumes HTTPS and so those won't load.  TODO.
 * I've tested that I can log in, and post something to the newsfeed.  That's all so far.  Expect problems.
 * I've not tested the ModTools moderation interface in this setup yet.  Please don't use it.
