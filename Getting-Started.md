@@ -39,7 +39,9 @@ If you want to profile, put this in /etc/php/7.2/cli/conf.d/20-xdebug.ini:
 `xdebug.remote_autostart=1`
 `xdebug.profiler_output_dir="/tmp/profile"`
 
-You'll then get cachegrind files in /tmp/profile which you can analyse.
+You'll then get cachegrind files in /tmp/profile which you can analyse.  You can copy these to your host machine:
+
+`docker cp <container id>:/tmp/profile/ .`
 
 # Using with the client
 
