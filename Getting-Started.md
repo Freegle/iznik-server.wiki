@@ -27,6 +27,20 @@ To access the container:
 * There's a single valid postcode, EH3 6SS, which is in that area.
 * There's a test user with an email of `test@test.com` and a password of `freegle`.
 
+# Profiling
+
+If you want to profile, put this in /etc/php/7.2/cli/conf.d/20-xdebug.ini:
+
+`zend_extension=xdebug.so`
+`xdebug.remote_enable=1`
+`xdebug.profiler_enable=1`
+`xdebug.remote_port=9000`
+`xdebug.remote_host=host.docker.internal`
+`xdebug.remote_autostart=1`
+`xdebug.profiler_output_dir="/tmp/profile"`
+
+You'll then get cachegrind files in /tmp/profile which you can analyse.
+
 # Using with the client
 
 (Next bit not working yet)
