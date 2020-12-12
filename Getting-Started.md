@@ -19,7 +19,7 @@ We could build these on Travis and share them in a repository.  We don't yet.
 
 To access the container:
 * `ssh` to port `1022` using `root`/`password`, or
-* `docker exec -it <container name> bash` (to get access directly)
+* `docker exec -it iznik-server bash` (to get access directly)
 
 # Test Config
 
