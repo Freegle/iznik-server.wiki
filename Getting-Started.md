@@ -7,9 +7,9 @@ First install [Docker](https://www.docker.com/) if you don't already have it.
 To build the Docker container:
 * `cd` to the `install/` folder
 * `docker build --no-cache -t iznik:dev ./` to build the container. 
-* `docker run --restart unless-stopped --add-host=dns.google:8.8.8.8 -dit -p 1022:22 --name iznik-server iznik:dev` to start the container
-* `docker ps` to check the container is running
-* `docker stop <container name>` to, well, stop it.
+* `docker run -v mysql-data:/var/lib/mysql --restart unless-stopped --add-host=dns.google:8.8.8.8 -dit -p 1022:22 --name iznik-server iznik:dev` to start the container
+
+Much of the UT uses the GeoIP database.  This now needs a user/key to access.  Get a copy and put GeoLite2-Country.mmdb in /var/lib/GeoIP.
 
 Building the container checks out the code from github, so it will be up to date.
 
@@ -44,7 +44,6 @@ You'll then get cachegrind files in /tmp/profile which you can analyse.  You can
 # Notes / Restrictions
 
 A few things to note:
-* Much of the UT uses the GeoIP database.  This now needs a user/key to access.  Get a copy and put GeoLite2-Country.mmdb in /var/lib/GeoIP.
 * This server is HTTP only, no SSL.  Some of the code (e.g. user profiles) assumes HTTPS and so those won't load.  TODO.
 * This is a stripped down version of what's present on the live servers.  Key differences:
 ** Single server set up.
