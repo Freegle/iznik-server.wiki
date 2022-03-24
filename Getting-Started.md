@@ -9,15 +9,23 @@ To build the Docker container:
 * `docker build --no-cache -t iznik:dev ./` to build the container. 
 * `docker run -v mysql-data:/var/lib/mysql --restart unless-stopped --add-host=dns.google:8.8.8.8 -dit -p 1022:22 --name iznik-server iznik:dev` to start the container
 
-Much of the UT uses the GeoIP database.  This now needs a user/key to access.  Get a copy and put GeoLite2-Country.mmdb in /var/lib/GeoIP.
-
 Building the container checks out the code from github, so it will be up to date.
+
 
 # Accessing the container
 
 To access the container:
 * `ssh` to port `1022` using `root`/`password`, or
 * `docker exec -it iznik-server bash` (to get access directly)
+
+# Final setup
+
+Much of the UT uses the GeoIP database.  This now needs a user/key to access.  Get a copy and put GeoLite2-Country.mmdb in `/var/lib/GeoIP`.
+
+`psql iznik iznik`
+`ALTER ROLE iznik SET search_path TO "$user", postgis, topology, public;`
+`CREATE EXTENSION postgis;`
+`CREATE EXTENSION btree_gist;`
 
 # Test Config
 
