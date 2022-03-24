@@ -23,8 +23,11 @@ To access the container:
 Much of the UT uses the GeoIP database.  This now needs a user/key to access.  Get a copy and put GeoLite2-Country.mmdb in `/var/lib/GeoIP`.
 
 `psql iznik iznik`
+
 `ALTER ROLE iznik SET search_path TO "$user", postgis, topology, public;`
+
 `CREATE EXTENSION postgis;`
+
 `CREATE EXTENSION btree_gist;`
 
 # Test Config
